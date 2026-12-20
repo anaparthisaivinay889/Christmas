@@ -1,691 +1,412 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christmas Invite & Secret Santa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #091e16;
-      --pine: #123829;
-      --crimson: #c81d25;
-      --crimson-deep: #8e1118;
-      --gold: #ffd166;
-      --gold-bright: #fff0a6;
-      --cream: #fff8eb;
+<!-- ... existing code ... -->
+    .bauble-wire {
+      width: 1.5px;
+      background-color: var(--gold);
+      box-shadow: 1px 0 0 rgba(20, 33, 27, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #174734 0%, var(--bg-dark) 72%);
-      color: var(--cream);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Glitter & Snow Layer */
-    .sparkle-layer {
+    /* Floating Transparent Glass Sound Toggle */
+<!-- ... existing code ... -->
+    /* Top Realistic Hanging Glass Baubles (SVG-free optical layers, zero gradients) */
+    .baubles-bar {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 235px;
       pointer-events: none;
-      z-index: 1;
+      z-index: 4;
       overflow: hidden;
     }
 
-    .glitter {
+    .bauble-hang {
       position: absolute;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold), 0 0 18px var(--gold-bright);
-      animation: twinkle linear infinite;
-    }
-
-    @keyframes twinkle {
-      0% { transform: translateY(-10vh) scale(0.4) rotate(0deg); opacity: 0; }
-      20% { opacity: 1; }
-      80% { opacity: 0.9; }
-      100% { transform: translateY(110vh) scale(1.2) rotate(360deg); opacity: 0; }
-    }
-
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 50;
-    }
-
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 5rem;
-    }
-
-    /* Header & Elves */
-    header {
-      text-align: center;
-      padding: 1.5rem 1rem 2rem;
-    }
-
-    .badge {
-      display: inline-block;
-      background: rgba(200, 29, 37, 0.28);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      color: var(--gold-bright);
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-family: 'Mountains of Christmas', cursive;
-      font-size: clamp(2.6rem, 6vw, 4.5rem);
-      color: var(--gold-bright);
-      text-shadow: 0 4px 20px rgba(200, 29, 37, 0.65), 0 0 25px rgba(255, 209, 102, 0.35);
-      line-height: 1.1;
-      margin-bottom: 0.75rem;
-    }
-
-    .subtitle {
-      max-width: 640px;
-      margin: 0 auto;
-      color: #e8f5ee;
-      font-size: 1.05rem;
-      line-height: 1.6;
-    }
-
-    .elves-stage {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 1.1rem;
-      margin: 1.5rem auto 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .elf-card {
-      background: rgba(18, 56, 41, 0.78);
-      border: 1px solid rgba(255, 209, 102, 0.32);
-      border-radius: 16px;
-      padding: 0.65rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.9rem;
-      animation: bob 2.6s ease-in-out infinite;
-    }
-
-    .elf-card:nth-child(2) { animation-delay: 0.6s; }
-    .elf-card:nth-child(3) { animation-delay: 1.2s; }
-
-    .elf-emoji {
-      font-size: 1.6rem;
-      display: inline-block;
-      animation: wiggle 2s ease-in-out infinite;
-    }
-
-    @keyframes bob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(-6deg); }
-      50% { transform: rotate(8deg); }
-    }
-
-    /* Countdown */
-    .countdown-box {
-      background: linear-gradient(145deg, rgba(142, 17, 24, 0.55), rgba(18, 56, 41, 0.85));
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      border-radius: 24px;
-      padding: 1.75rem 1.25rem;
-      text-align: center;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-      margin-bottom: 3rem;
-    }
-
-    .countdown-title {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      margin-bottom: 1.1rem;
-      font-weight: 700;
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(65px, 1fr));
-      gap: 0.75rem;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .time-unit {
-      background: rgba(9, 30, 22, 0.75);
-      border: 1px solid rgba(255, 209, 102, 0.25);
-      border-radius: 16px;
-      padding: 1rem 0.5rem;
-    }
-
-    .time-num {
-      font-size: clamp(1.6rem, 4vw, 2.5rem);
-      font-weight: 700;
-      color: var(--gold-bright);
-    }
-
-    .time-label {
-      font-size: 0.78rem;
-      color: #cbe3d8;
-      margin-top: 0.2rem;
-    }
-
-    /* Hanging Cards */
-    .section-heading {
-      font-family: 'Mountains of Christmas', cursive;
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--gold-bright);
-      text-align: center;
-      margin-bottom: 0.45rem;
-    }
-
-    .section-sub {
-      text-align: center;
-      color: #d7ece2;
-      margin-bottom: 1.8rem;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    .garland-line {
-      height: 4px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--gold) 0px,
-        var(--gold) 14px,
-        transparent 14px,
-        transparent 28px
-      );
-      border-radius: 999px;
-      margin-bottom: -8px;
-      opacity: 0.85;
-    }
-
-    .hanging-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .hanging-card {
-      position: relative;
-      padding-top: 28px;
-      cursor: pointer;
-      transition: transform 0.35s ease;
-    }
-
-    .hanging-card:hover {
-      transform: rotate(2deg) translateY(3px);
-    }
-
-    .string {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 2px;
-      height: 28px;
-      background: linear-gradient(to bottom, var(--gold), var(--gold-bright));
-      transform: translateX(-50%);
-    }
-
-    .ornament-tag {
-      position: absolute;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 16px;
-      height: 12px;
-      background: var(--gold);
-      border-radius: 4px;
-      z-index: 2;
-    }
-
-    .card-face {
-      background: linear-gradient(160deg, var(--crimson), var(--crimson-deep));
-      border: 2px solid rgba(255, 209, 102, 0.55);
-      border-radius: 20px;
-      padding: 1.5rem 1.2rem;
-      min-height: 210px;
+      top: -4px;
+      transform-origin: top center;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      text-align: center;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-      transition: all 0.3s ease;
     }
 
-    .hanging-card.open .card-face {
-      background: linear-gradient(160deg, #164834, #0d2c20);
-      border-color: var(--gold);
+    .bauble-hang.sway-1 { animation: baubleSway 7.2s ease-in-out infinite; }
+    .bauble-hang.sway-2 { animation: baubleSway 8.6s ease-in-out infinite reverse; }
+    .bauble-hang.sway-3 { animation: baubleSway 7.8s ease-in-out infinite 1.2s; }
+
+    @keyframes baubleSway {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(2.4deg); }
     }
 
-    .card-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
-    .card-title { font-weight: 700; font-size: 1.1rem; color: var(--gold-bright); margin-bottom: 0.4rem; }
-    .card-hint { font-size: 0.82rem; color: #ffe8e8; }
-    .card-secret-msg { display: none; font-size: 0.92rem; line-height: 1.5; color: var(--cream); }
-    .hanging-card.open .card-hint { display: none; }
-    .hanging-card.open .card-secret-msg { display: block; }
-
-    /* Santa Area */
-    .santa-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-      align-items: start;
+    .bauble-wire {
+      width: 1.5px;
+      background-color: var(--gold);
     }
 
-    .panel {
-      background: rgba(18, 56, 41, 0.86);
-      border: 1.5px solid rgba(255, 209, 102, 0.45);
-      border-radius: 24px;
-      padding: 1.75rem 1.4rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+    .bauble-ring {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background-color: var(--gold);
+      margin-top: -2px;
+      z-index: 3;
     }
 
-    .panel-title {
-      font-family: 'Mountains of Christmas', cursive;
-      font-size: 2rem;
-      color: var(--gold-bright);
-      margin-bottom: 0.35rem;
-      text-align: center;
+    .bauble-cap {
+      width: 22px;
+      height: 11px;
+      border-radius: 3px 3px 1px 1px;
+      background-color: var(--gold);
+      border: 1px solid var(--ink);
+      box-shadow: inset 3px 0 0 #ffffff, inset -4px 0 0 rgba(20, 33, 27, 0.25);
+      margin-top: -1px;
+      z-index: 3;
     }
 
-    .panel-desc {
-      font-size: 0.9rem;
-      color: #d7ece2;
-      text-align: center;
-      margin-bottom: 1.1rem;
-      line-height: 1.45;
+    .bauble-sphere {
+      position: relative;
+      border-radius: 50%;
+      margin-top: -3px;
+      overflow: hidden;
+      backdrop-filter: blur(8px) saturate(160%);
+      -webkit-backdrop-filter: blur(8px) saturate(160%);
+      box-shadow:
+        inset -10px -12px 0 rgba(20, 33, 27, 0.22),
+        inset 6px 6px 0 rgba(255, 255, 255, 0.35),
+        0 12px 22px rgba(20, 33, 27, 0.16);
     }
 
-    textarea, input {
-      width: 100%;
-      padding: 0.8rem 0.95rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 209, 102, 0.4);
-      background: rgba(9, 30, 22, 0.88);
-      color: var(--cream);
-      font-size: 0.96rem;
-      font-family: inherit;
-      outline: none;
-      margin-bottom: 0.75rem;
+    .bauble-sphere.ruby {
+      background-color: rgba(225, 29, 42, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.78);
     }
 
-    textarea {
-      min-height: 120px;
-      resize: vertical;
+    .bauble-sphere.emerald {
+      background-color: rgba(15, 157, 88, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.78);
     }
 
-    textarea:focus, input:focus {
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.2);
+    .bauble-sphere.gold {
+      background-color: rgba(244, 180, 0, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.82);
     }
 
-    button {
-      width: 100%;
-      padding: 0.85rem 1.2rem;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, var(--gold), #f4a226);
-      color: #1a1204;
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
+    .bauble-sphere.crystal {
+      background-color: rgba(255, 255, 255, 0.34);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
     }
 
-    button:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
+    .bauble-spec-main {
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 28%;
+      height: 44%;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.78);
+      transform: rotate(-28deg);
     }
 
-    .btn-secondary {
-      margin-top: 0.6rem;
-      background: rgba(255, 248, 235, 0.14);
-      color: var(--gold-bright);
-      border: 1px solid rgba(255, 209, 102, 0.4);
+    .bauble-spec-dot {
+      position: absolute;
+      top: 14%;
+      right: 22%;
+      width: 11%;
+      height: 11%;
+      border-radius: 50%;
+      background-color: #ffffff;
     }
 
-    .pin-list {
-      margin-top: 1rem;
-      background: rgba(9, 30, 22, 0.72);
-      border: 1px solid rgba(255, 209, 102, 0.25);
-      border-radius: 14px;
-      padding: 0.9rem;
-      font-size: 0.88rem;
-      display: none;
+    .bauble-rim {
+      position: absolute;
+      inset: 5%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      pointer-events: none;
     }
 
-    .pin-list.show {
-      display: block;
-    }
-
-    .pin-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.35rem 0;
-      border-bottom: 1px dashed rgba(255, 209, 102, 0.18);
-    }
-
-    .pin-row:last-child {
-      border-bottom: none;
-    }
-
-    .reveal-box {
-      margin-top: 1.2rem;
-      padding: 1.3rem;
-      border-radius: 16px;
-      background: rgba(200, 29, 37, 0.28);
-      border: 1px solid rgba(255, 209, 102, 0.5);
-      display: none;
-      text-align: center;
-    }
-
-    .reveal-box.show {
-      display: block;
-      animation: popIn 0.35s ease;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .match-name {
-      font-family: 'Mountains of Christmas', cursive;
-      font-size: 2.35rem;
-      color: var(--gold-bright);
-      margin: 0.3rem 0 0.7rem;
-    }
-
-    .msg-status {
-      font-size: 0.88rem;
-      margin-top: 0.6rem;
-      min-height: 1.2rem;
-      color: #ffd166;
-      text-align: center;
-    }
-
-    .msg-error {
-      color: #ff9aa2;
-    }
-  </style>
-</head>
-<body>
-  <div class="sparkle-layer" id="sparkleLayer"></div>
-  <canvas id="confetti-canvas"></canvas>
-
-  <main class="container">
-    <header>
-      <div class="badge">✨ HOLIDAY CELEBRATION • SECRET SANTA EDITION ✨</div>
-      <h1>Merry & Bright Christmas</h1>
-      <p class="subtitle">
-        Countdown to the celebration, tap hanging cards for party info, add player names to shuffle Secret Santa, and let each person check their secret match!
-      </p>
-
-      <div class="elves-stage">
-        <div class="elf-card"><span class="elf-emoji">🧝‍♂️</span><span>Barnaby hangs fairy lights</span></div>
-        <div class="elf-card"><span class="elf-emoji">🧝‍♀️</span><span>Pippa ties ribbon cards</span></div>
-        <div class="elf-card"><span class="elf-emoji">🎁</span><span>Jingle shuffles gifts</span></div>
+    /* Top-Right Floating Glossy Sound Toggle */
+<!-- ... existing code ... -->
+  <!-- Realistic Solid-Glass Hanging Baubles (SVG-free, zero gradients) -->
+  <div class="baubles-bar" aria-hidden="true">
+    <div class="bauble-hang sway-1" style="left: 5%;">
+      <div class="bauble-wire" style="height: 54px;"></div>
+      <div class="bauble-ring"></div>
+      <div class="bauble-cap"></div>
+      <div class="bauble-sphere ruby" style="width: 66px; height: 66px;">
+        <div class="bauble-rim"></div>
+        <div class="bauble-spec-main"></div>
+        <div class="bauble-spec-dot"></div>
       </div>
-    </header>
+    </div>
 
-    <section class="countdown-box">
-      <div class="countdown-title">🎄 Countdown to Christmas Day 🎄</div>
-      <div class="countdown-grid">
-        <div class="time-unit"><div class="time-num" id="days">00</div><div class="time-label">Days</div></div>
-        <div class="time-unit"><div class="time-num" id="hours">00</div><div class="time-label">Hours</div></div>
-        <div class="time-unit"><div class="time-num" id="minutes">00</div><div class="time-label">Minutes</div></div>
-        <div class="time-unit"><div class="time-num" id="seconds">00</div><div class="time-label">Seconds</div></div>
+    <div class="bauble-hang sway-2 hide-mobile" style="left: 16%;">
+      <div class="bauble-wire" style="height: 98px;"></div>
+      <div class="bauble-ring"></div>
+      <div class="bauble-cap"></div>
+      <div class="bauble-sphere crystal" style="width: 50px; height: 50px;">
+        <div class="bauble-rim"></div>
+        <div class="bauble-spec-main"></div>
+        <div class="bauble-spec-dot"></div>
       </div>
-    </section>
+    </div>
 
-    <section>
-      <h2 class="section-heading">Hanging Invitation Cards</h2>
-      <p class="section-sub">Tap any hanging card to unclip and read the details.</p>
-      <div class="garland-line"></div>
-      <div class="hanging-grid" id="hangingCards"></div>
-    </section>
-
-    <section class="santa-grid">
-      <!-- Left: Add Names & Play Santa -->
-      <div class="panel">
-        <h2 class="panel-title">🎅 1. Add Names & Shuffle</h2>
-        <p class="panel-desc">
-          Enter one name per line (at least 3 people). Each person gets a secret PIN so only they see their match.
-        </p>
-        <textarea id="namesInput" placeholder="Aarav&#10;Meera&#10;Rohan&#10;Diya">Aarav
-Meera
-Rohan
-Diya</textarea>
-        <button type="button" id="shuffleBtn">🎲 Shuffle & Generate Secret PINs</button>
-        <div class="msg-status" id="setupStatus"></div>
-
-        <div class="pin-list" id="pinList"></div>
+    <div class="bauble-hang sway-3 hide-mobile" style="right: 16%;">
+      <div class="bauble-wire" style="height: 86px;"></div>
+      <div class="bauble-ring"></div>
+      <div class="bauble-cap"></div>
+      <div class="bauble-sphere gold" style="width: 54px; height: 54px;">
+        <div class="bauble-rim"></div>
+        <div class="bauble-spec-main"></div>
+        <div class="bauble-spec-dot"></div>
       </div>
+    </div>
 
-      <!-- Right: Private Match Display -->
-      <div class="panel">
-        <h2 class="panel-title">🎁 2. Reveal Your Match</h2>
-        <p class="panel-desc">
-          Step up one by one, type your name and secret PIN, and see who you're gifting!
-        </p>
-        <form id="revealForm">
-          <input type="text" id="lookupName" placeholder="Your Name (e.g., Aarav)" autocomplete="off" required />
-          <input type="text" id="lookupPin" placeholder="Your 4-digit PIN" maxlength="8" autocomplete="off" required />
-          <button type="submit">✨ Show My Secret Santa</button>
-        </form>
-        <div class="msg-status msg-error" id="lookupError"></div>
-
-        <div class="reveal-box" id="revealBox">
-          <div>You are Secret Santa for:</div>
-          <div class="match-name" id="matchOutput">—</div>
-          <button type="button" class="btn-secondary" id="hideMatchBtn">🙈 Hide Match for Next Person</button>
-          <button type="button" class="btn-secondary" id="moreConfettiBtn">🎉 Burst Confetti & Glitter</button>
-        </div>
+    <div class="bauble-hang sway-1" style="right: 5%;">
+      <div class="bauble-wire" style="height: 50px;"></div>
+      <div class="bauble-ring"></div>
+      <div class="bauble-cap"></div>
+      <div class="bauble-sphere emerald" style="width: 68px; height: 68px;">
+        <div class="bauble-rim"></div>
+        <div class="bauble-spec-main"></div>
+        <div class="bauble-spec-dot"></div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
 
-  <script>
-    const TARGET_DATE = new Date("2026-12-25T18:00:00").getTime();
+  <!-- Top-Right Floating Glossy Sound Toggle -->
+<!-- ... existing code ... -->
+    // =========================================================================
+    // 4. Falling Wrapped Hard Candies, Peppermint Discs & Optical Glass Spheres
+    // =========================================================================
+    const fallCanvas = document.getElementById("candy-fall-canvas");
+    const fCtx = fallCanvas.getContext("2d");
+    let fallItems = [];
 
-    const HANGING_CARDS = [
-      { icon: "📍", title: "When & Where", detail: "Dec 25 at 6:00 PM • Holiday Gathering Spot. Bring festive energy!" },
-      { icon: "👗", title: "Dress Code", detail: "Christmas red, pine green, gold shimmer, or cozy holiday sweaters." },
-      { icon: "🍪", title: "Treats & Drinks", detail: "Hot cocoa, cookies, festive snacks, and holiday music." },
-      { icon: "🎁", title: "Gift Swap Rule", detail: "Keep your Secret Santa recipient a surprise until gift time!" }
-    ];
-
-    // Countdown
-    function updateCountdown() {
-      const diff = Math.max(0, TARGET_DATE - Date.now());
-      document.getElementById("days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-      document.getElementById("hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    function resizeFallCanvas() {
+      fallCanvas.width = window.innerWidth;
+      fallCanvas.height = window.innerHeight;
     }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    window.addEventListener("resize", resizeFallCanvas);
+    resizeFallCanvas();
 
-    // Hanging Cards
-    const cardsEl = document.getElementById("hangingCards");
-    HANGING_CARDS.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "hanging-card";
-      card.innerHTML = `
-        <div class="string"></div>
-        <div class="ornament-tag"></div>
-        <div class="card-face">
-          <div class="card-icon">${item.icon}</div>
-          <div class="card-title">${item.title}</div>
-          <div class="card-hint">Tap to unclip & read</div>
-          <div class="card-secret-msg">${item.detail}</div>
-        </div>
-      `;
-      card.addEventListener("click", () => {
-        card.classList.toggle("open");
-        launchConfetti(35);
+    function makeFallItem(initial = false) {
+      const r = Math.random();
+      const type = r < 0.28 ? "wrapped" : r < 0.46 ? "peppermint" : r < 0.72 ? "sphere" : "foil";
+      const palette = ["#e11d2a", "#0f9d58", "#f4b400", "#ffffff"];
+      return {
+        type,
+        x: Math.random() * fallCanvas.width,
+        y: initial ? Math.random() * fallCanvas.height : -44 - Math.random() * 70,
+        size: type === "foil" ? 4 + Math.random() * 4.5 : type === "sphere" ? 7 + Math.random() * 6.5 : 10 + Math.random() * 5.5,
+        vy: type === "foil" ? 0.6 + Math.random() * 1.0 : 0.7 + Math.random() * 1.15,
+        vx: (Math.random() - 0.5) * 0.55,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: 0.011 + Math.random() * 0.018,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.022,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      };
+    }
+
+    for (let i = 0; i < 66; i++) fallItems.push(makeFallItem(true));
+
+    function drawWrappedCandy(ctx, s, accent) {
+      // Twisted cellophane tails with crisp tie pleats (no heavy cartoon outlines)
+      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      ctx.strokeStyle = "rgba(20, 33, 27, 0.35)";
+      ctx.lineWidth = 0.9;
+
+      [-1, 1].forEach((dir) => {
+        ctx.beginPath();
+        ctx.moveTo(dir * s * 0.72, -s * 0.14);
+        ctx.lineTo(dir * s * 1.88, -s * 0.66);
+        ctx.lineTo(dir * s * 1.62, 0);
+        ctx.lineTo(dir * s * 1.88, s * 0.66);
+        ctx.lineTo(dir * s * 0.72, s * 0.14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Twist crimp band
+        ctx.fillStyle = accent;
+        ctx.fillRect(dir * s * 0.68 - 2, -s * 0.22, 4, s * 0.44);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
       });
-      cardsEl.appendChild(card);
-    });
 
-    // Glitter
-    const sparkleLayer = document.getElementById("sparkleLayer");
-    for (let i = 0; i < 48; i++) {
-      const dot = document.createElement("div");
-      dot.className = "glitter";
-      const size = 4 + Math.random() * 6;
-      dot.style.width = `${size}px`;
-      dot.style.height = `${size}px`;
-      dot.style.left = `${Math.random() * 100}%`;
-      dot.style.animationDuration = `${6 + Math.random() * 8}s`;
-      dot.style.animationDelay = `${Math.random() * 6}s`;
-      sparkleLayer.appendChild(dot);
+      // Pillowy candy body
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s * 0.88, s * 0.58, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Angled candy stripe bands inside clipped body
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s * 0.88, s * 0.58, 0, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = accent;
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * s * 0.44 - s * 0.22, -s * 0.8);
+        ctx.lineTo(i * s * 0.44 + s * 0.04, -s * 0.8);
+        ctx.lineTo(i * s * 0.44 - s * 0.28, s * 0.8);
+        ctx.lineTo(i * s * 0.44 - s * 0.54, s * 0.8);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Specular highlight arc
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.18, -s * 0.24, s * 0.42, s * 0.13, -0.2, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    // Secret Santa Shuffle & Lookup (in memory for the current session)
-    let santaAssignments = {}; // key: "name:pin" -> recipientName
+    function drawPeppermint(ctx, s, accent) {
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.86, 0, Math.PI * 2);
+      ctx.fill();
 
-    function derangementShuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.86, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = accent === "#ffffff" ? "#e11d2a" : accent;
+      for (let i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(s * 0.52, -s * 0.18, s * 0.92, s * 0.34);
+        ctx.lineTo(s * 0.46, s * 0.82);
+        ctx.quadraticCurveTo(s * 0.25, s * 0.16, 0, 0);
+        ctx.fill();
+        ctx.restore();
       }
-      // Ensure nobody gets themselves
-      for (let i = 0; i < arr.length; i++) {
-        if (copy[i] === arr[i]) {
-          const next = (i + 1) % arr.length;
-          [copy[i], copy[next]] = [copy[next], copy[i]];
+      ctx.restore();
+
+      // Optical glass rim + crescent sheen
+      ctx.strokeStyle = "rgba(20, 33, 27, 0.28)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.86, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.28, -s * 0.34, s * 0.32, s * 0.14, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawGlassSphere(ctx, s, color) {
+      ctx.fillStyle = color === "#ffffff" ? "rgba(255, 255, 255, 0.45)" : color;
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Shadow crescent
+      ctx.fillStyle = "rgba(20, 33, 27, 0.2)";
+      ctx.beginPath();
+      ctx.arc(s * 0.18, s * 0.18, s * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp glass rim
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.82)";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.9, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Specular highlight
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.3, -s * 0.34, s * 0.28, s * 0.14, -0.55, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawFacetedFoil(ctx, s, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 1.15);
+      ctx.lineTo(s * 0.62, 0);
+      ctx.lineTo(0, s * 1.15);
+      ctx.lineTo(-s * 0.62, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 1.15);
+      ctx.lineTo(s * 0.62, 0);
+      ctx.lineTo(0, 0);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function renderFallItems() {
+      fCtx.clearRect(0, 0, fallCanvas.width, fallCanvas.height);
+      for (let i = 0; i < fallItems.length; i++) {
+        const p = fallItems[i];
+        p.phase += p.phaseSpeed;
+        p.x += p.vx + Math.sin(p.phase) * 0.45;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        if (p.y > fallCanvas.height + 50) {
+          fallItems[i] = makeFallItem(false);
+          continue;
         }
+
+        fCtx.save();
+        fCtx.translate(p.x, p.y);
+        fCtx.rotate(p.rot);
+        if (p.type === "wrapped") {
+          drawWrappedCandy(fCtx, p.size, p.color === "#ffffff" ? "#e11d2a" : p.color);
+        } else if (p.type === "peppermint") {
+          drawPeppermint(fCtx, p.size, p.color);
+        } else if (p.type === "sphere") {
+          drawGlassSphere(fCtx, p.size, p.color);
+        } else {
+          drawFacetedFoil(fCtx, p.size, p.color);
+        }
+        fCtx.restore();
       }
-      return copy;
+      requestAnimationFrame(renderFallItems);
     }
+    renderFallItems();
 
-    function generatePin() {
-      return String(Math.floor(1000 + Math.random() * 9000));
+    // =========================================================================
+    // 5. Secret Santa Derangement Shuffle & Private PIN Lookup
+<!-- ... existing code ... -->
+    // =========================================================================
+    // 6. Metallic Foil Strip & Faceted Diamond Confetti Canvas
+    // =========================================================================
+    const confCanvas = document.getElementById("confetti-canvas");
+    const cCtx = confCanvas.getContext("2d");
+    let confetti = [];
+
+    function resizeConfCanvas() {
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
     }
-
-    const shuffleBtn = document.getElementById("shuffleBtn");
-    const setupStatus = document.getElementById("setupStatus");
-    const pinListEl = document.getElementById("pinList");
-    const revealBox = document.getElementById("revealBox");
-
-    shuffleBtn.addEventListener("click", () => {
-      const rawLines = document.getElementById("namesInput").value
-        .split(/\r?\n/)
-        .map((n) => n.trim())
-        .filter(Boolean);
-
-      const uniqueNames = [...new Set(rawLines)];
-      if (uniqueNames.length < 3) {
-        setupStatus.className = "msg-status msg-error";
-        setupStatus.textContent = "Please enter at least 3 unique names.";
-        return;
-      }
-
-      const givers = [...uniqueNames];
-      const receivers = derangementShuffle(givers);
-      santaAssignments = {};
-
-      pinListEl.innerHTML = `<div style="margin-bottom:0.5rem;color:#ffd166;font-weight:700;">Share each person's PIN privately:</div>`;
-
-      givers.forEach((giver, idx) => {
-        const pin = generatePin();
-        santaAssignments[`${giver.toLowerCase()}:${pin}`] = receivers[idx];
-
-        const row = document.createElement("div");
-        row.className = "pin-row";
-        row.innerHTML = `<span><strong>${giver}</strong></span><span>PIN: <strong>${pin}</strong></span>`;
-        pinListEl.appendChild(row);
-      });
-
-      pinListEl.classList.add("show");
-      revealBox.classList.remove("show");
-      setupStatus.className = "msg-status";
-      setupStatus.textContent = `Shuffled ${givers.length} players! Matches stay hidden until someone enters their Name + PIN.`;
-      launchConfetti(70);
-    });
-
-    const revealForm = document.getElementById("revealForm");
-    const lookupError = document.getElementById("lookupError");
-    const matchOutput = document.getElementById("matchOutput");
-
-    revealForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("lookupName").value.trim().toLowerCase();
-      const pin = document.getElementById("lookupPin").value.trim();
-      const match = santaAssignments[`${name}:${pin}`];
-
-      if (!match) {
-        lookupError.textContent = "Name or PIN doesn't match. Shuffle names first or double-check your PIN.";
-        revealBox.classList.remove("show");
-        return;
-      }
-
-      lookupError.textContent = "";
-      matchOutput.textContent = `🎄 ${match} 🎄`;
-      revealBox.classList.add("show");
-      launchConfetti(140);
-    });
-
-    document.getElementById("hideMatchBtn").addEventListener("click", () => {
-      revealBox.classList.remove("show");
-      document.getElementById("lookupName").value = "";
-      document.getElementById("lookupPin").value = "";
-    });
-
-    // Confetti Canvas
-    const canvas = document.getElementById("confetti-canvas");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+    window.addEventListener("resize", resizeConfCanvas);
+    resizeConfCanvas();
 
     function launchConfetti(count = 100) {
-      const colors = ["#ffd166", "#ef476f", "#06d6a0", "#ffffff", "#ff9f1c"];
+      const colors = ["#e11d2a", "#0f9d58", "#f4b400", "#ffffff"];
       for (let i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: -15 - Math.random() * 60,
-          w: 6 + Math.random() * 7,
-          h: 4 + Math.random() * 5,
+        confetti.push({
+          x: Math.random() * confCanvas.width,
+          y: -18 - Math.random() * 65,
+          w: 5 + Math.random() * 6,
+          h: 12 + Math.random() * 12,
+          kind: Math.random() < 0.35 ? "diamond" : "strip",
           color: colors[Math.floor(Math.random() * colors.length)],
-          vx: (Math.random() - 0.5) * 4,
-          vy: 2 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 4.4,
+          vy: 2.2 + Math.random() * 4.0,
           rot: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.2
         });
@@ -693,24 +414,34 @@ Diya</textarea>
     }
 
     function renderConfetti() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles = particles.filter((p) => p.y < canvas.height + 20);
-      for (const p of particles) {
+      cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confetti = confetti.filter((p) => p.y < confCanvas.height + 28);
+      for (const p of confetti) {
         p.x += p.vx;
         p.y += p.vy;
         p.rot += p.vRot;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.fillStyle = p.color;
+        if (p.kind === "diamond") {
+          cCtx.beginPath();
+          cCtx.moveTo(0, -p.h * 0.65);
+          cCtx.lineTo(p.w * 0.7, 0);
+          cCtx.lineTo(0, p.h * 0.65);
+          cCtx.lineTo(-p.w * 0.7, 0);
+          cCtx.closePath();
+          cCtx.fill();
+        } else {
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.fillStyle = "rgba(255, 255, 255, 0.55)";
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w * 0.35, p.h);
+        }
+        cCtx.restore();
       }
       requestAnimationFrame(renderConfetti);
     }
     renderConfetti();
-
-    document.getElementById("moreConfettiBtn").addEventListener("click", () => launchConfetti(140));
   </script>
 </body>
 </html>
